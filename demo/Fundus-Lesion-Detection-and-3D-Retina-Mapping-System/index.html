@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fundus Lesion Detection and 3D Retina Mapping</title>
+    <meta name="description" content="A fundus photograph placed on a 3D eye: optic disc, fovea and diabetic-retinopathy lesions on a reduced-eye model, in the browser." />
+    <script>
+      // Colours: ?theme=light or ?theme=dark, else the "theme" a page of the same site saved, else dark.
+      // A change of that saved theme (the embedding page's toggle) recolours the viewer at once.
+      (function () {
+        var root = document.documentElement;
+        function apply(t) {
+          root.dataset.theme = t === "light" ? "light" : "dark";
+          window.dispatchEvent(new Event("themechange"));
+        }
+        var asked = new URLSearchParams(location.search).get("theme"), saved = null;
+        try { saved = localStorage.getItem("theme"); } catch (e) {}
+        apply(asked === "light" || asked === "dark" ? asked : saved);
+        window.addEventListener("storage", function (e) {
+          if (e.key === "theme" && (e.newValue === "light" || e.newValue === "dark")) apply(e.newValue);
+        });
+      })();
+    </script>
+    <script type="module" crossorigin src="./assets/index-C3e8eKDw.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-ymc8TUmM.css">
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <h1>Fundus Lesion Detection and 3D Retina Mapping</h1>
+        <span>optic disc, fovea and lesions placed on the eye</span>
+      </div>
+      <div class="actions">
+        <label class="button primary">Open a fundus photo<input id="file" type="file" accept="image/*" hidden /></label>
+        <div class="seg" role="group" aria-label="3D view">
+          <button data-view="front" class="on">Inside</button><button data-view="side">Side</button><button data-view="back">Outside</button>
+        </div>
+        <label class="check" title="Illustration: the photo stretched over the whole eye, not to scale"><input id="spread" type="checkbox" /> Spread photo</label>
+        <label class="check"><input id="rings" type="checkbox" checked /> ETDRS grid</label>
+        <label class="range">Marker size <input id="size" type="range" min="0.5" max="4" step="0.25" value="1" /></label>
+      </div>
+    </header>
+
+    <main>
+      <section class="pane"><canvas id="photo"></canvas><div class="pane-title">Photograph</div></section>
+      <section class="pane" id="eye">
+        <div class="pane-title">Eye (drag to rotate, scroll to zoom)</div>
+        <div id="spreadnote" class="pane-note" hidden>
+          Illustration, not to scale: the photo is stretched over the whole eye, about five times its size, so positions,
+          distances and lesion sizes here are not anatomical. The numbers on the right come from the true-scale eye.
+        </div>
+      </section>
+      <aside>
+        <div id="status" class="status">Pick an example below, or open your own photo.</div>
+        <h2>Eye</h2>
+        <dl id="eyeinfo"></dl>
+        <p class="hint">Estimated with a model eye, not measured: about &plusmn;7 % in every distance.</p>
+        <h2>Screening</h2>
+        <dl id="screening"></dl>
+        <p class="hint">
+          Dashed circle: one disc diameter (1.8 mm) around the fovea; hard exudates inside it give risk 2 and are
+          outlined in orange on the photo. On IDRiD's 103 test photos (another country and camera; settings chosen on
+          its training photos): referable DR sensitivity 83 %, specificity 90 %; exudate within one disc diameter 77 %
+          and 95 %. A screening aid of a research prototype, not a diagnosis.
+        </p>
+        <p id="screennote" class="hint"></p>
+        <h2>Lesions</h2>
+        <table id="counts"></table>
+        <h2>ETDRS subfields</h2>
+        <svg id="etdrs" viewBox="-110 -110 220 220"></svg>
+        <p id="etdrsnote" class="hint"></p>
+        <h2>Selected</h2>
+        <div id="detail" class="detail">Hover a lesion in either view.</div>
+      </aside>
+    </main>
+
+    <footer>
+      <div id="gallery" class="gallery"></div>
+      <p class="note">
+        Everything runs in your browser; photos are not uploaded. Research prototype, not a medical device and not for
+        diagnosis. Example photos and their lesion labels:
+        <a href="https://github.com/nkicsl/DDR-dataset" target="_blank" rel="noopener">DDR dataset</a> (Li et al., Information Sciences 2019),
+        <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>,
+        resized. Lesion model: YOLO26s trained on Ultralytics Platform. &copy; 2026 Kemal Kılıçaslan &middot;
+        <a href="https://github.com/kemalkilicaslan/Fundus-Lesion-Detection-and-3D-Retina-Mapping-System" target="_blank" rel="noopener">Source code</a>
+        (<a href="./LICENSE.txt" target="_blank" rel="noopener">AGPL-3.0</a>) &middot;
+        <a href="./THIRD-PARTY-NOTICES.txt" target="_blank" rel="noopener">Third-party notices</a>
+      </p>
+    </footer>
+  </body>
+</html>

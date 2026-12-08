@@ -133,7 +133,26 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Copy to clipboard functionality for code blocks
     addCopyButtonsToCodeBlocks();
+
+    // Live demos load only when their button is clicked
+    addLiveDemoLaunchers();
 });
+
+// Live demo: replace the placeholder with the demo iframe on click
+function addLiveDemoLaunchers() {
+    document.querySelectorAll('.demo-launch').forEach(button => {
+        button.addEventListener('click', () => {
+            const frame = document.createElement('iframe');
+            // The demo opens in the page's theme; later toggles reach it through localStorage
+            const theme = document.body.classList.contains('dark-theme') ? 'dark' : 'light';
+            frame.src = button.dataset.src + '?theme=' + theme;
+            frame.title = button.dataset.title;
+            const container = button.closest('.demo-container');
+            container.style.backgroundImage = 'none';
+            container.replaceChildren(frame);
+        });
+    });
+}
 
 // Copy to clipboard functionality for code blocks
 function addCopyButtonsToCodeBlocks() {

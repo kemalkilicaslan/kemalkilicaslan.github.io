@@ -1,0 +1,24 @@
+Images in this folder
+
+Fundus-Lesion-Detection-and-3D-Retina-Mapping-Viewer.jpg
+Fundus-Lesion-Detection-and-3D-Retina-Mapping-Viewer-Light.jpg
+Fundus-Lesion-Detection-and-3D-Retina-Mapping-Views.jpg
+
+These are screenshots of the Fundus Lesion Detection and 3D Retina Mapping viewer
+(https://github.com/kemalkilicaslan/Fundus-Lesion-Detection-and-3D-Retina-Mapping-System) showing a photograph
+of the DDR dataset and its lesion boxes:
+
+  Li T., Gao Y., Wang K., Guo S., Liu H. and Kang H., "Diagnostic assessment of deep learning algorithms for
+  diabetic retinopathy screening", Information Sciences 501 (2019) 511-522,
+  https://doi.org/10.1016/j.ins.2019.06.011. Images: https://github.com/nkicsl/DDR-dataset
+
+DDR is licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/). Changes: the
+photograph is resized and shown on a 3D model of the eye, with lesion markers, the ETDRS grid, rings and labels
+added.
+
+Unlike the rest of this website (CC BY-NC-ND 4.0, see LICENSE in the root folder), these images are adaptations
+of DDR and are therefore licensed under CC BY-NC-SA 4.0.
+
+The live demo in demo/Fundus-Lesion-Detection-and-3D-Retina-Mapping-System/ has its own terms: its code and
+model are AGPL-3.0 and its example photographs CC BY-NC-SA 4.0. See LICENSE.txt and THIRD-PARTY-NOTICES.txt
+in that folder.
