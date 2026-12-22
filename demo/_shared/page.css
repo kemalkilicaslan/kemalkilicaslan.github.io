@@ -1,0 +1,176 @@
+/* A live demo on a page of its own laid out as the site's pages: the same side margins as their .container (16 px
+   each side, the content at most 1248 px wide, 1280 px with that padding) and the site's footer under the demo.
+   On the project pages the footer comes from Bootstrap 5.3.9 and style.css; here every value that reaches it is
+   written out on its own, as navbar.css does for the bar, so a demo page needs neither stylesheet.
+   Inside a project page (navbar.js sets data-framed) none of this applies: the demo fills its frame and the page
+   has its own footer. The colours follow the demo's theme (theme.js sets data-theme). */
+
+:root[data-framed] .site-footer { display: none !important; }
+
+/* ---------- side margins: bar and footer across the page, the demo in the middle column ---------- */
+:root:not([data-framed]) body {
+  grid-template-columns: minmax(16px, 1fr) minmax(0, 1248px) minmax(16px, 1fr);
+  grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+  /* the margins in the page colour of the site, as around the bar and the footer */
+  background-color: #ffffff;
+}
+:root:not([data-framed])[data-theme="dark"] body { background-color: #0d1117; }
+:root:not([data-framed]) body > * { grid-column: 2; }
+:root:not([data-framed]) body > .site-nav,
+:root:not([data-framed]) body > .site-footer { grid-column: 1 / -1; }
+
+/* the demo as one framed box, as its frame on the project page (style.css .demo-container), 16 px from the bar and
+   from the footer */
+:root:not([data-framed]) body > header {
+  margin-top: 16px;
+  border: 1px solid #afb8c1; border-bottom-color: var(--line); border-radius: 6px 6px 0 0;
+}
+:root:not([data-framed]) body > main {
+  border-left: 1px solid #afb8c1; border-right: 1px solid #afb8c1;
+  /* the panes keep the demo's own background (they showed it through the page before) */
+  background-color: var(--bg);
+}
+:root:not([data-framed]) body > footer:not(.site-footer) {
+  margin-bottom: 16px;
+  border: 1px solid #afb8c1; border-top-color: var(--line); border-radius: 0 0 6px 6px;
+}
+:root:not([data-framed])[data-theme="dark"] body > header,
+:root:not([data-framed])[data-theme="dark"] body > main,
+:root:not([data-framed])[data-theme="dark"] body > footer:not(.site-footer) { border-left-color: #30363d; border-right-color: #30363d; }
+:root:not([data-framed])[data-theme="dark"] body > header { border-top-color: #30363d; }
+:root:not([data-framed])[data-theme="dark"] body > footer:not(.site-footer) { border-bottom-color: #30363d; }
+
+/* Panels side by side (the demo fits the window): the bar and the demo fill the first screen and the footer follows
+   under it, as at the end of a site page. --site-footer-h is the footer's height: 20 px padding above and below,
+   one line of its text (1.5 x its size) and the 16 px under that line. A one-column demo (data-layout="stack"; the
+   Fundus viewer by its own media query: up to 700 px wide or 520 px high) is as long as its content anyway. */
+@media (min-width: 701px) and (min-height: 521px) {
+  :root:not([data-framed]):not([data-layout="stack"]) body {
+    height: calc(100vh + var(--site-footer-h));
+    height: calc(100dvh + var(--site-footer-h));
+  }
+}
+
+/* ---------- the footer: footer.bottom of the site's pages ---------- */
+.site-footer, .site-footer *, .site-footer *::before, .site-footer *::after { box-sizing: border-box; }
+
+/* footer, and what it inherits from the body of a site page */
+.site-footer {
+  width: 100%; margin: 0; padding: 20px; border: 0;
+  justify-content: center; align-items: center; text-align: center;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+  font-size: 1rem; font-weight: 400; line-height: 1.5;
+  -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
+  /* no background of its own (demo.css gives footers the panel colour): the page colour of the site (above) shows
+     through, as on the site's pages */
+  background: transparent; color: #24292f;
+  transition: color .3s ease;
+}
+:root[data-theme="dark"] .site-footer { color: #c9d1d9; }
+
+/* .container (Bootstrap, then style.css) */
+.site-footer .container { width: 100%; max-width: 1280px; margin-right: auto; margin-left: auto; padding: 0 16px; }
+
+/* .row and its columns (Bootstrap's grid, then style.css) */
+.site-footer .row {
+  --bs-gutter-x: 1.5rem; --bs-gutter-y: 0;
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+  /* longhands, as Bootstrap writes them: calc(-1 * 0) is no length, which voids only margin-top (then 0) */
+  margin-top: calc(-1 * var(--bs-gutter-y)); margin-right: calc(-.5 * var(--bs-gutter-x)); margin-bottom: 0; margin-left: calc(-.5 * var(--bs-gutter-x));
+  /* some demos have a .row of their own (a grid with a top border, a flex row with gaps): none of it here */
+  padding: 0; border: 0; gap: 0; min-height: auto; background: none;
+}
+.site-footer .row > * {
+  flex-shrink: 0; width: 100%; max-width: 100%;
+  padding-right: calc(var(--bs-gutter-x) * .5); padding-left: calc(var(--bs-gutter-x) * .5); margin-top: var(--bs-gutter-y);
+}
+.site-footer .col-3 { flex: 0 0 auto; width: 25%; }
+.site-footer .col-6 { flex: 0 0 auto; width: 50%; }
+.site-footer .col-3, .site-footer .col-6 { display: flex; align-items: center; justify-content: center; }
+.site-footer .col-3 { justify-content: flex-start; }
+.site-footer .col-6 { justify-content: center; }
+.site-footer .col-3:last-child { justify-content: flex-end; }
+.site-footer .text-center { text-align: center !important; }
+
+/* text, the Contact link and the icons (Bootstrap's reboot, then style.css) */
+.site-footer p { margin-top: 0; margin-bottom: 1rem; }
+.site-footer strong { font-weight: bolder; }
+.site-footer svg { vertical-align: middle; }
+.site-footer a { color: #24292f; text-decoration: none; margin: 0 5px; transition: color .3s ease, transform .2s ease; }
+.site-footer a:hover { color: #000000; transform: translateY(-2px); }
+:root[data-theme="dark"] .site-footer a { color: #c9d1d9; }
+:root[data-theme="dark"] .site-footer a:hover { color: #ffffff; }
+
+/* sizes by screen width, as style.css (and the footer's height for the first screen above) */
+@media (max-width: 374px) {
+  .site-footer .col-3, .site-footer .col-6 { font-size: 4px; justify-content: center; text-align: center; padding: 0; }
+  .site-footer .col-3:last-child { justify-content: center; }
+  .site-footer a svg { width: 8px; height: 8px; }
+}
+@media (min-width: 375px) and (max-width: 413px) {
+  .site-footer .col-3, .site-footer .col-6 { font-size: 5px; justify-content: center; text-align: center; padding: 0; }
+  .site-footer .col-3:last-child { justify-content: center; }
+  .site-footer a svg { width: 9px; height: 9px; }
+}
+@media (min-width: 414px) and (max-width: 479px) {
+  .site-footer .col-3, .site-footer .col-6 { font-size: 6px; justify-content: center; text-align: center; padding: 0; }
+  .site-footer .col-3:last-child { justify-content: center; }
+  .site-footer a svg { width: 10px; height: 10px; }
+}
+@media (min-width: 480px) and (max-width: 599px) {
+  .site-footer .col-3, .site-footer .col-6 { font-size: 8px; justify-content: center; text-align: center; padding: 0; }
+  .site-footer .col-3:last-child { justify-content: flex-end; }
+  .site-footer a svg { width: 12px; height: 12px; }
+}
+@media (min-width: 600px) and (max-width: 767px) {
+  :root { --site-footer-h: 71px; }
+  .site-footer .col-3, .site-footer .col-6 { font-size: 10px; justify-content: center; text-align: center; padding: 0; }
+  .site-footer .col-3:last-child { justify-content: flex-end; }
+  .site-footer a svg { width: 15px; height: 15px; }
+}
+@media (min-width: 768px) and (max-width: 991px) {
+  :root { --site-footer-h: 77px; }
+  .site-footer .col-3, .site-footer .col-6 { font-size: 14px; justify-content: center; text-align: center; padding: 0; }
+  .site-footer .col-3:last-child { justify-content: flex-end; }
+  .site-footer a svg { width: 20px; height: 20px; }
+}
+@media (min-width: 992px) and (max-width: 1023px) {
+  :root { --site-footer-h: 78.5px; }
+  .site-footer .col-3, .site-footer .col-6 { font-size: 15px; justify-content: center; text-align: center; }
+  .site-footer .col-3:last-child { justify-content: flex-end; }
+  .site-footer a svg { width: 22px; height: 22px; }
+}
+@media (min-width: 1024px) and (max-width: 1199px) {
+  :root { --site-footer-h: 80px; }
+  .site-footer .col-3, .site-footer .col-6 { font-size: 16px; justify-content: center; text-align: center; }
+  .site-footer .col-3:last-child { justify-content: flex-end; }
+  .site-footer a svg { width: 24px; height: 24px; }
+}
+@media (min-width: 1200px) and (max-width: 1399px) {
+  :root { --site-footer-h: 81.5px; }
+  .site-footer .col-3, .site-footer .col-6 { font-size: 17px; justify-content: center; text-align: center; }
+  .site-footer .col-3:last-child { justify-content: flex-end; }
+  .site-footer a svg { width: 26px; height: 26px; }
+}
+@media (min-width: 1400px) and (max-width: 1599px) {
+  :root { --site-footer-h: 83px; }
+  .site-footer .col-3, .site-footer .col-6 { font-size: 18px; justify-content: center; text-align: center; }
+  .site-footer .col-3:last-child { justify-content: flex-end; }
+  .site-footer a svg { height: 28px; }
+}
+@media (min-width: 1600px) {
+  :root { --site-footer-h: 86px; }
+  .site-footer .col-3, .site-footer .col-6 { font-size: 20px; justify-content: center; text-align: center; }
+  .site-footer .col-3:last-child { justify-content: flex-end; }
+  .site-footer a svg { height: 28px; }
+}
+/* phones: the name and Contact side by side, the icons on a line of their own, each a 24 px target */
+@media (max-width: 599px) {
+  .site-footer .col-3:first-child, .site-footer .col-6 { width: 50%; }
+  .site-footer .col-3:last-child { width: 100%; justify-content: center; margin-top: 6px; }
+  .site-footer a[aria-label] { display: inline-flex; align-items: center; justify-content: center; min-width: 24px; min-height: 24px; margin: 0 4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-footer, .site-footer a { transition: none; }
+}

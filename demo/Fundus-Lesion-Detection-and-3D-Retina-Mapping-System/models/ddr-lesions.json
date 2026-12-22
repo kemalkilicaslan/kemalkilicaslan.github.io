@@ -1,0 +1,13 @@
+{
+ "conf": {
+  "hard exudate": 0.109,
+  "retinal hemorrhage": 0.133,
+  "microaneurysm": 0.079,
+  "soft exudate": 0.124
+ },
+ "rule": "best F1, centre inside the box",
+ "splits": [
+  "val"
+ ],
+ "model": "web/public/models/ddr-lesions.onnx"
+}

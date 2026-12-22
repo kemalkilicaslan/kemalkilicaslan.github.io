@@ -1,0 +1,171 @@
+/* The site's navigation bar on the live demo pages: the bar of the project pages, with the same markup, look and
+   behaviour. Its look there comes from Bootstrap 5.3.9 and style.css; here every value that reaches the bar is
+   written out on its own, so a demo page needs neither stylesheet (both would restyle the demo itself).
+   Shown when the demo has a page of its own; inside a project page, which has its own bar, it is hidden
+   (navbar.js sets data-framed). The colours follow the demo's theme (theme.js sets data-theme). */
+
+/* the bar is the first row of the page, above the demo's header, main area and footer */
+:root:not([data-framed]) body { grid-template-rows: auto auto 1fr auto; }
+:root[data-framed] .site-nav { display: none !important; }
+
+.site-nav, .site-nav *, .site-nav *::before, .site-nav *::after { box-sizing: border-box; }
+
+/* the bar: .navbar, .navbar-expand, and what it inherits from the project page's body */
+.site-nav {
+  position: sticky; top: 0; z-index: 999; width: 100%;
+  display: flex; flex-wrap: nowrap; align-items: center; justify-content: flex-start;
+  margin: 0; padding: .5rem 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+  font-size: 1rem; font-weight: 400; line-height: 1.5; text-align: center;
+  -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
+  background-color: #ffffff; color: #24292f;
+  transition: background-color .3s ease, color .3s ease;
+}
+:root[data-theme="dark"] .site-nav { background-color: #0d1117; color: #c9d1d9; }
+
+.site-nav > .container {
+  display: flex; flex-wrap: inherit; align-items: center; justify-content: space-between;
+  width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 16px;
+}
+.site-nav .navbar-nav {
+  display: flex; flex-direction: row; justify-content: space-between; align-items: center;
+  margin: 0; padding: 0; list-style: none;
+}
+.site-nav li:first-child { margin-left: 0; }
+.site-nav img, .site-nav svg { vertical-align: middle; }
+
+/* links: the name, PROJECTS, CERTIFICATES, and GitHub */
+.site-nav .nav-link {
+  display: block; padding: .5rem; font-size: 16px; font-weight: 600; color: #24292f; text-decoration: none;
+  background: 0 0; border: 0; transition: color .3s ease;
+}
+:root[data-theme="dark"] .site-nav .nav-link { color: #c9d1d9; }
+.site-nav .nav-link:focus-visible { outline: 0; box-shadow: 0 0 0 .25rem rgba(13, 110, 253, .25); }
+
+/* a link in a list item is underlined from the left on hover (the three names and the languages, not GitHub) */
+.site-nav li a { position: relative; }
+.site-nav li a::after {
+  content: ''; position: absolute; bottom: 4px; left: 0; width: 0; height: 2px;
+  background-color: #24292f; transition: width .3s ease;
+}
+:root[data-theme="dark"] .site-nav li a::after { background-color: #c9d1d9; }
+.site-nav li a:hover::after { width: 100%; }
+
+/* the language button: .btn .btn-link .dropdown-toggle .text-dark .d-flex .align-items-center */
+.site-nav .dropdown { position: relative; }
+.site-nav .dropdown-toggle {
+  display: flex; align-items: center; margin: 0; padding: .375rem .75rem;
+  font-family: inherit; font-size: 1rem; font-weight: 400; line-height: 1.5; color: #212529;
+  text-align: center; text-decoration: none; text-transform: none; white-space: nowrap; vertical-align: middle;
+  cursor: pointer; -webkit-user-select: none; user-select: none; -webkit-appearance: button;
+  background-color: transparent; border: 0 none #30363d; border-radius: .375rem;
+  transition: color .15s ease-in-out, background-color .15s ease-in-out, border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+}
+.site-nav .dropdown-toggle:hover, .site-nav .dropdown-toggle:active, .site-nav .dropdown-toggle.show { border-color: transparent; }
+.site-nav .dropdown-toggle:focus-visible { border-color: transparent; outline: 0; outline-offset: 0; box-shadow: 0 0 0 .25rem rgba(49, 132, 253, .5); }
+.site-nav .dropdown-toggle::after { content: none; display: none; }
+.site-nav .me-2 { margin-right: .5rem !important; }
+
+.site-nav .lang-flag {
+  display: inline-block; width: 20px; height: 15px; vertical-align: middle; object-fit: contain;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .2));
+}
+.site-nav .lang-flag-lg { width: 28px; height: 21px; }
+
+/* the language list (Bootstrap shows a menu in a navbar without Popper: data-bs-popper="static") */
+.site-nav .dropdown-menu {
+  position: absolute; z-index: 1000; display: none; min-width: auto; width: auto; margin: 0; padding: 0;
+  font-size: 1rem; color: inherit; text-align: left; list-style: none;
+  background-color: #ffffff; background-clip: padding-box; border: none; border-radius: .375rem;
+  transform: translateX(-25%);
+}
+:root[data-theme="dark"] .site-nav .dropdown-menu { background-color: #161b22; }
+.site-nav .dropdown-menu.show { display: block; }
+.site-nav .dropdown-menu[data-bs-popper] { top: 100%; left: 0; margin-top: .125rem; }
+.site-nav .dropdown-item {
+  display: block; width: 100%; padding: .25rem 1rem; clear: both;
+  font-size: 16px; font-weight: 600; color: #24292f; text-align: center; text-decoration: none; white-space: nowrap;
+  background-color: #ffffff; border: 0; border-radius: 0; transition: all .3s ease;
+}
+.site-nav .dropdown-item:hover { background-color: #f6f8fa; }
+:root[data-theme="dark"] .site-nav .dropdown-item { background-color: #161b22; color: #c9d1d9; }
+:root[data-theme="dark"] .site-nav .dropdown-item:hover { background-color: #21262d; }
+
+/* the theme button: .btn .btn-outline-dark, then style.css's #theme-toggle */
+.site-nav #theme-toggle {
+  display: inline-block; position: relative; margin: 0; padding: 0;
+  font-family: inherit; font-size: 1rem; font-weight: 400; line-height: 1.5; color: #24292f;
+  text-align: center; text-decoration: none; text-transform: none; vertical-align: middle;
+  cursor: pointer; -webkit-user-select: none; user-select: none; -webkit-appearance: button;
+  background: none; border: none; border-radius: .375rem; outline: none;
+  transition: color .15s ease-in-out, background-color .15s ease-in-out, border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+}
+:root[data-theme="dark"] .site-nav #theme-toggle { color: #c9d1d9; }
+.site-nav #theme-toggle:active, :root[data-theme="dark"] .site-nav #theme-toggle:active { color: #fff; }
+.site-nav #theme-toggle:hover { color: #fff; }
+:root[data-theme="dark"] .site-nav #theme-toggle:hover { color: #0d1117; }
+.site-nav #theme-toggle:focus-visible { outline: none; outline-offset: 0; box-shadow: 0 0 0 .25rem rgba(33, 37, 41, .5); }
+/* The icon is 25 px; this invisible layer makes the button 44 × 44 px for a finger */
+.site-nav #theme-toggle::after { content: ''; position: absolute; top: -9.5px; bottom: -9.5px; left: -5px; right: -14px; }
+.site-nav #theme-toggle svg { display: block; }
+
+@media (prefers-reduced-motion: reduce) {
+  .site-nav .dropdown-toggle, .site-nav #theme-toggle { transition: none; }
+}
+
+/* sizes by screen width, as style.css */
+@media (max-width: 374px) {
+  .site-nav .nav-link { font-size: 5px; }
+  .site-nav .dropdown-menu { transform: translateX(-3%); }
+  .site-nav .dropdown-item { font-size: 6px; }
+}
+@media (min-width: 375px) and (max-width: 413px) {
+  .site-nav .nav-link { font-size: 6px; }
+  .site-nav .dropdown-menu { transform: translateX(-6%); }
+  .site-nav .dropdown-item { font-size: 7px; }
+}
+@media (min-width: 414px) and (max-width: 479px) {
+  .site-nav .nav-link { font-size: 7px; }
+  .site-nav .dropdown-menu { transform: translateX(-10%); }
+  .site-nav .dropdown-item { font-size: 8px; }
+}
+@media (min-width: 480px) and (max-width: 599px) {
+  .site-nav .nav-link { font-size: 9px; }
+  .site-nav .dropdown-menu { transform: translateX(-14%); }
+  .site-nav .dropdown-item { font-size: 9px; }
+}
+@media (min-width: 600px) and (max-width: 767px) {
+  .site-nav .nav-link { font-size: 11px; }
+  .site-nav .dropdown-menu { transform: translateX(-18%); }
+  .site-nav .dropdown-item { font-size: 10px; }
+}
+@media (min-width: 768px) and (max-width: 991px) {
+  .site-nav .nav-link { font-size: 14px; }
+  .site-nav .dropdown-menu { transform: translateX(-22%); }
+  .site-nav .dropdown-item { font-size: 13px; }
+}
+@media (min-width: 992px) and (max-width: 1023px) {
+  .site-nav .nav-link { font-size: 16px; }
+  .site-nav .dropdown-menu { transform: translateX(-23%); }
+  .site-nav .dropdown-item { font-size: 14px; }
+}
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .site-nav .nav-link { font-size: 17px; }
+  .site-nav .dropdown-menu { transform: translateX(-23%); }
+  .site-nav .dropdown-item { font-size: 14px; }
+}
+@media (min-width: 1200px) and (max-width: 1399px) {
+  .site-nav .nav-link { font-size: 18px; }
+  .site-nav .dropdown-menu { transform: translateX(-23%); }
+  .site-nav .dropdown-item { font-size: 15px; }
+}
+@media (min-width: 1400px) and (max-width: 1599px) {
+  .site-nav .nav-link { font-size: 20px; }
+  .site-nav .dropdown-menu { transform: translateX(-23%); }
+  .site-nav .dropdown-item { font-size: 16px; }
+}
+@media (min-width: 1600px) {
+  .site-nav .nav-link { font-size: 22px; }
+  .site-nav .dropdown-menu { transform: translateX(-23%); }
+  .site-nav .dropdown-item { font-size: 17px; }
+}

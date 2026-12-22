@@ -1,0 +1,58 @@
+[
+ {
+  "name": "007-6449-400",
+  "image": "007-6449-400.jpg",
+  "scene": "007-6449-400.json",
+  "lesions": 441,
+  "laterality": "right"
+ },
+ {
+  "name": "007-4560-200",
+  "image": "007-4560-200.jpg",
+  "scene": "007-4560-200.json",
+  "lesions": 150,
+  "laterality": "left"
+ },
+ {
+  "name": "007-3876-200",
+  "image": "007-3876-200.jpg",
+  "scene": "007-3876-200.json",
+  "lesions": 94,
+  "laterality": "right"
+ },
+ {
+  "name": "007-4178-200",
+  "image": "007-4178-200.jpg",
+  "scene": "007-4178-200.json",
+  "lesions": 72,
+  "laterality": "left"
+ },
+ {
+  "name": "007-4540-200",
+  "image": "007-4540-200.jpg",
+  "scene": "007-4540-200.json",
+  "lesions": 51,
+  "laterality": "left"
+ },
+ {
+  "name": "20170506085734414",
+  "image": "20170506085734414.jpg",
+  "scene": "20170506085734414.json",
+  "lesions": 34,
+  "laterality": "left"
+ },
+ {
+  "name": "007-2477-100",
+  "image": "007-2477-100.jpg",
+  "scene": "007-2477-100.json",
+  "lesions": 19,
+  "laterality": "right"
+ },
+ {
+  "name": "20170516105337859",
+  "image": "20170516105337859.jpg",
+  "scene": "20170516105337859.json",
+  "lesions": 5,
+  "laterality": "left"
+ }
+]
